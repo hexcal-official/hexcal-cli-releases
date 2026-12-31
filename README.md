@@ -62,7 +62,7 @@ hexcal desk stop
 
 | Setting | What it does |
 |---|---|
-| `HEXCAL_VERSION=0.1.0` | Install that version instead of the latest one |
+| `HEXCAL_VERSION=0.1.1` | Install that version instead of the latest one |
 | `HEXCAL_INSTALL_DIR=<folder>` | Install somewhere else |
 | `HEXCAL_REQUIRE_SIGNATURE=1` | Stop unless the signature can be checked (see below) |
 | `HEXCAL_NO_MODIFY_PATH=1` (Windows) or `--no-modify-path` (macOS) | Print the PATH step instead of doing it |
@@ -70,7 +70,7 @@ hexcal desk stop
 On macOS, pass an option to the script like this:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/hexcal-official/hexcal-cli-releases/main/install.sh | HEXCAL_VERSION=0.1.0 sh -s -- --no-modify-path
+curl -fsSL https://raw.githubusercontent.com/hexcal-official/hexcal-cli-releases/main/install.sh | HEXCAL_VERSION=0.1.1 sh -s -- --no-modify-path
 ```
 
 ## What the install script checks
@@ -99,11 +99,11 @@ Each release has these files:
 To check a download yourself, compare its checksum with its line in `SHA256SUMS`:
 
 ```sh
-shasum -a 256 hexcal-0.1.0-darwin-aarch64
+shasum -a 256 hexcal-0.1.1-darwin-aarch64
 ```
 
 ```powershell
-Get-FileHash .\hexcal-0.1.0-windows-x86_64.exe -Algorithm SHA256
+Get-FileHash .\hexcal-0.1.1-windows-x86_64.exe -Algorithm SHA256
 ```
 
 and check `SHA256SUMS` with minisign (macOS shown; the `.sig` file is base64-encoded):
@@ -131,7 +131,7 @@ If `hexcal` says the Hexcal app is too old or too new for it, update the app fro
 hexcal uninstall
 ```
 
-removes `hexcal` and the PATH line the install script added for it (a PATH entry that was there before is kept). The Hexcal app and its settings are not touched, and neither are the script copies that `--script` filed; `hexcal` says where they are.
+removes `hexcal` and the PATH line the install script added for it (a PATH entry that was there before is kept). The script copies that `--script` filed are removed too. The Hexcal app and its settings are not touched.
 
 ## Release notes
 
